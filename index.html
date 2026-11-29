@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenya Net Pay Calculator: PAYE, NSSF, SHIF and Housing Levy | Kipato</title>
+  <meta name="description" content="Free Kenya net pay calculator. Enter your gross salary and see PAYE, NSSF, SHIF and housing levy deductions, line by line, with your take-home pay.">
+  <meta name="theme-color" content="#10261F">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- Social sharing -->
+  <meta property="og:title" content="Kenya Net Pay Calculator | Kipato">
+  <meta property="og:description" content="See exactly how much you take home after PAYE, NSSF, SHIF and the housing levy.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="kipato-social-preview.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Structured data helps Google understand the page -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Kipato Kenya Net Pay Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KES" }
+  }
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to calculator</a>
+
+  <!-- ========== CONTACT BAR ========== -->
+  <div class="top-contact-bar">
+    <div class="container top-contact-inner">
+      <p class="top-contact-message">Need help? Talk to the Kipato team.</p>
+      <div class="top-contact-links" aria-label="Contact and social media">
+        <!-- Replace the WhatsApp number below with your full international number, without + or spaces. -->
+        <a href="https://wa.me/254112007041" target="_blank" rel="noopener noreferrer" aria-label="Chat with Kipato on WhatsApp">
+          <span aria-hidden="true">●</span> WhatsApp
+        </a>
+        <!-- Replace the email address below with your real email address. -->
+        <a href="mailto:sammyndung306@gmail.com" aria-label="Email Kipato">
+          <span aria-hidden="true">@</span> Email
+        </a>
+        <!-- Replace these example URLs with your social media profile links. -->
+        <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://x.com/" target="_blank" rel="noopener noreferrer">X</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Kipato home">
+        <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-hidden="true">
+          <rect width="48" height="48" rx="13" fill="#087A55"/>
+          <path d="M14 12v24M14 24h7.5c5.2 0 8.5-2.8 8.5-7.2S26.7 10 21.5 10H14" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 27l7.5-7.5M23.5 34h10.5" fill="none" stroke="#8CE0BC" stroke-width="3.6" stroke-linecap="round"/>
+          <circle cx="34" cy="30" r="5" fill="#F4B63A"/>
+          <path d="M34 27.8v4.4M31.8 30h4.4" stroke="#102A43" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Kipato</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#tools">Calculators</a>
+        <a href="#rates">Rates</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch to light theme" title="Switch theme">☀</button>
+        <button type="button" class="icon-button" id="share-calculation" aria-label="Copy link to this page" title="Share calculator">↗</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ========== HERO: CALCULATOR + PAYSLIP ========== -->
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span></span> Kenya payroll estimate</p>
+          <h1>Know exactly what reaches your account.</h1>
+          <p class="lead">
+            Plan with confidence. Enter your gross salary and see PAYE, NSSF,
+            SHIF, housing levy and other deductions in seconds.
+          </p>
+
+          <form id="calc-form" class="calc-form" novalidate>
+
+            <fieldset class="period">
+              <legend>Salary period</legend>
+              <label class="seg">
+                <input type="radio" name="period" value="monthly" checked>
+                <span>Monthly</span>
+              </label>
+              <label class="seg">
+                <input type="radio" name="period" value="yearly">
+                <span>Yearly</span>
+              </label>
+            </fieldset>
+
+            <div class="field">
+              <label for="gross">Gross salary (KSh)</label>
+              <input type="text" id="gross" inputmode="numeric" autocomplete="off" placeholder="e.g. 85,000">
+              <p class="field-error" id="gross-error" role="alert"></p>
+            </div>
+
+            <details class="extras">
+              <summary>Optional deductions</summary>
+              <div class="field">
+                <label for="insurance">Insurance premiums deducted from your pay (KSh per month)</label>
+                <input type="text" id="insurance" inputmode="numeric" autocomplete="off" placeholder="0">
+              </div>
+              <div class="field">
+                <label for="pension">Voluntary pension or other deductions (KSh per month)</label>
+                <input type="text" id="pension" inputmode="numeric" autocomplete="off" placeholder="0">
+              </div>
+              <div class="field">
+                <label for="allowances">Taxable allowances (KSh per month)</label>
+                <input type="text" id="allowances" inputmode="numeric" autocomplete="off" placeholder="0">
+              </div>
+              <div class="field">
+                <label for="employer-nssf">Employer NSSF contribution (KSh per month)</label>
+                <input type="text" id="employer-nssf" inputmode="numeric" autocomplete="off" placeholder="0">
+              </div>
+            </details>
+
+            <div class="payroll-options">
+              <div class="field compact-field">
+                <label for="tax-year">Tax year</label>
+                <select id="tax-year">
+                  <option value="2024">2024 / 2025</option>
+                  <option value="2025">2025 / 2026</option>
+                  <option value="2026" selected>2026 / 2027</option>
+                </select>
+              </div>
+              <div class="field compact-field">
+                <label for="display-currency">Display currency</label>
+                <select id="display-currency">
+                  <option value="KES">KSh — Kenyan shilling</option>
+                  <option value="USD">US dollar</option>
+                  <option value="EUR">Euro</option>
+                  <option value="GBP">British pound</option>
+                  <option value="TZS">Tanzanian shilling</option>
+                  <option value="UGX">Ugandan shilling</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Calculate net pay</button>
+              <button type="reset" class="btn-text" id="reset-btn">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- The payslip: filled in by JavaScript -->
+        <aside class="payslip" aria-labelledby="payslip-title" aria-live="polite">
+          <div class="payslip-head">
+            <h2 id="payslip-title">Payslip estimate</h2>
+            <span class="payslip-period" id="payslip-period">Monthly</span>
+          </div>
+
+          <p class="payslip-empty" id="payslip-empty">
+            Enter a gross salary to see your payslip.
+          </p>
+
+          <div class="payslip-body" id="payslip-body" hidden>
+            <dl class="payslip-lines">
+              <div class="line"><dt>Gross pay</dt><dd id="out-gross">-</dd></div>
+              <div class="line deduction"><dt>NSSF</dt><dd id="out-nssf">-</dd></div>
+              <div class="line deduction"><dt>SHIF</dt><dd id="out-shif">-</dd></div>
+              <div class="line deduction"><dt>Housing levy</dt><dd id="out-housing">-</dd></div>
+              <div class="line deduction"><dt>PAYE (after relief)</dt><dd id="out-paye">-</dd></div>
+              <div class="line deduction" id="row-other" hidden><dt>Other deductions</dt><dd id="out-other">-</dd></div>
+              <div class="line" id="row-employer" hidden><dt>Employer cost</dt><dd id="out-employer-cost">-</dd></div>
+            </dl>
+
+            <div class="net">
+              <span>Net pay</span>
+              <strong id="out-net">-</strong>
+            </div>
+
+            <!-- Where each shilling goes -->
+            <div class="split-bar" id="split-bar" aria-hidden="true"></div>
+            <p class="split-note" id="split-note"></p>
+          </div>
+
+          <details class="paye-breakdown" id="paye-breakdown">
+              <summary>PAYE band breakdown</summary>
+              <div id="paye-band-lines"></div>
+            </details>
+
+          <div class="payslip-actions" id="payslip-actions" hidden>
+            <button type="button" class="payslip-print" id="print-payslip">
+              <span aria-hidden="true">↓</span> Download / Print PDF
+            </button>
+            <button type="button" class="payslip-print" id="download-csv">
+              <span aria-hidden="true">CSV</span> Download CSV
+            </button>
+            <button type="button" class="payslip-print" id="share-whatsapp">Share on WhatsApp</button>
+            <button type="button" class="payslip-print" id="share-native">Share result</button>
+          </div>
+
+          <details class="salary-history">
+            <summary>Recent calculations</summary>
+            <div id="salary-history-list"><p>No saved calculations yet.</p></div>
+          </details>
+
+          <p class="payslip-foot">Estimate only. Your employer's payslip is the final figure.</p>
+        </aside>
+
+        <div class="print-payslip-header" hidden>
+            <div><strong>Kipato</strong><span>Kenya payroll estimate</span></div>
+            <div><span id="print-tax-year">2026 / 2027</span><time id="print-date"></time></div>
+          </div>
+
+      </div>
+    </section>
+
+    <!-- ========== RATES (filled from js/rates.js) ========== -->
+    <section class="section section-tint" id="rates">
+      <div class="container narrow">
+        <h2>How your pay is calculated</h2>
+        <p class="section-intro">
+          These are the rates this calculator uses. They come from one file, so
+          they can be updated quickly when the rules change.
+        </p>
+        <div id="rates-content"></div>
+        <p class="updated">Rates last checked: <time id="rates-updated">-</time></p>
+      </div>
+    </section>
+
+    <!-- ========== MORE TOOLS ========== -->
+    <section class="section" id="tools">
+      <div class="container">
+        <h2>More Kenyan money calculators</h2>
+        <p class="section-intro">Quick estimates for common Kenyan loans, payments and grades.</p>
+
+        <div class="tool-search-wrap">
+          <label for="calculator-search">Search calculators</label>
+          <input type="search" id="calculator-search" placeholder="Try loan, HELB, M-Pesa or KCSE">
+        </div>
+
+        <div class="calculator-grid">
+          <article class="tool-card" id="loan-calculator">
+            <h3>Loan repayment calculator</h3>
+            <div class="tool-fields">
+              <div class="field"><label for="loan-principal">Loan amount (KSh)</label><input type="text" id="loan-principal" inputmode="numeric" placeholder="500,000"></div>
+              <div class="field"><label for="loan-rate">Annual interest rate (%)</label><input type="number" id="loan-rate" inputmode="decimal" min="0" step="0.01" placeholder="13"></div>
+              <div class="field"><label for="loan-years">Loan term (years)</label><input type="number" id="loan-years" inputmode="numeric" min="1" step="1" placeholder="5"></div>
+            </div>
+            <button type="button" class="btn-primary tool-button" data-calculator="loan">Calculate loan</button>
+            <p class="tool-result" id="loan-result" aria-live="polite">Enter the loan details.</p>
+          </article>
+
+          <article class="tool-card" id="helb-calculator">
+            <h3>HELB loan calculator</h3>
+            <div class="tool-fields">
+              <div class="field"><label for="helb-balance">Outstanding balance (KSh)</label><input type="text" id="helb-balance" inputmode="numeric" placeholder="80,000"></div>
+              <div class="field"><label for="helb-monthly">Monthly repayment (KSh)</label><input type="text" id="helb-monthly" inputmode="numeric" placeholder="5,000"></div>
+            </div>
+            <button type="button" class="btn-primary tool-button" data-calculator="helb">Calculate payoff</button>
+            <p class="tool-result" id="helb-result" aria-live="polite">Enter the balance and repayment.</p>
+          </article>
+
+          <article class="tool-card" id="mpesa-calculator">
+            <h3>M-Pesa charges calculator</h3>
+            <div class="tool-fields">
+              <div class="field"><label for="mpesa-amount">Amount (KSh)</label><input type="text" id="mpesa-amount" inputmode="numeric" placeholder="10,000"></div>
+              <div class="field"><label for="mpesa-type">Transaction type</label><select id="mpesa-type"><option value="agent">Withdraw at agent</option><option value="send">Send to registered user</option></select></div>
+            </div>
+            <button type="button" class="btn-primary tool-button" data-calculator="mpesa">Check charges</button>
+            <p class="tool-result" id="mpesa-result" aria-live="polite">Enter an amount to estimate the fee.</p>
+          </article>
+
+          <article class="tool-card" id="kcse-calculator">
+            <h3>Subject grade calculator</h3>
+            <p class="tool-description">Estimate KCSE subject points or calculate your CBC/CBE learning-area average.</p>
+
+            <div class="curriculum-tabs" role="tablist" aria-label="Curriculum">
+              <button type="button" class="curriculum-tab active" data-curriculum="kcse" role="tab" aria-selected="true">KCSE</button>
+              <button type="button" class="curriculum-tab" data-curriculum="cbc" role="tab" aria-selected="false">CBC / CBE</button>
+            </div>
+
+            <div id="kcse-mode">
+              <div class="tool-fields kcse-fields" id="kcse-subject-list"></div>
+              <button type="button" class="add-subject-button" id="add-kcse-subject">+ Add another subject</button>
+            </div>
+
+            <div id="cbc-mode" hidden>
+              <div class="tool-fields kcse-fields" id="cbc-subject-list"></div>
+              <button type="button" class="add-subject-button" id="add-cbc-subject">+ Add another learning area</button>
+            </div>
+
+            <button type="button" class="btn-primary tool-button" data-calculator="kcse">Calculate grade result</button>
+            <p class="tool-result" id="kcse-result" aria-live="polite">Choose your curriculum and results.</p>
+          </article>
+
+          <article class="tool-card" id="bank-fee-calculator">
+            <h3>Bank / transfer fee calculator</h3>
+            <div class="tool-fields">
+              <div class="field"><label for="transfer-amount">Transfer amount (KSh)</label><input type="text" id="transfer-amount" inputmode="numeric" placeholder="10,000"></div>
+              <div class="field"><label for="transfer-route">Transfer route</label><select id="transfer-route"><option value="bank">Bank transfer</option><option value="mpesa">M-Pesa wallet</option><option value="pesalink">PesaLink</option></select></div>
+            </div>
+            <button type="button" class="btn-primary tool-button" data-calculator="transfer">Calculate fee</button>
+            <p class="tool-result" id="transfer-result" aria-live="polite">Enter a transfer amount.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="hero-eyebrow"><span></span> About Kipato</p>
+          <h2>Money tools made clear for Kenya</h2>
+        </div>
+        <div class="about-copy">
+          <p>Kipato makes everyday Kenyan financial calculations simple, private, and easy to understand. Explore salary deductions, loan repayments, HELB estimates, M-Pesa charges, and Kenyan education results in one place.</p>
+          <div class="about-actions">
+            <!-- Replace with your WhatsApp number and email address. -->
+            <a class="btn-primary" href="https://wa.me/254112007041" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            <a class="btn-text" href="mailto:sammyndung306@gmail.com">Send us an email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="section section-tint" id="faq">
+      <div class="container narrow">
+        <h2>Common questions</h2>
+
+        <details class="faq-item">
+          <summary>What is the difference between gross and net pay?</summary>
+          <p>Gross pay is your salary before anything is taken out. Net pay, or take-home pay, is what reaches your account after tax and statutory deductions.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How accurate is this calculator?</summary>
+          <p>It follows the published rates shown in the rates section. Your employer may include allowances, benefits, or reliefs that change the final figure, so treat the result as a close estimate.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How often are the rates updated?</summary>
+          <p>The date of the last check is shown above the FAQ. We review the rates whenever the rules change.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is my salary saved or shared?</summary>
+          <p>No. The calculation runs in your browser and nothing you type is sent to a server.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ========== PRIVACY POLICY ========== -->
+    <section class="section legal-section" id="privacy">
+      <div class="container narrow">
+        <p class="hero-eyebrow"><span></span> Your privacy</p>
+        <h2>Privacy Policy</h2>
+        <p>Your salary and calculator inputs are processed locally in your browser. Kipato does not send, store, or sell the values you enter through these calculators.</p>
+        <p>Basic website hosting providers may process standard technical information such as browser type, device type, and approximate usage data to deliver and secure the site. You can stop data collection at any time by leaving the page or disabling optional browser features.</p>
+
+        <h3 id="terms">Terms of use</h3>
+        <p>Kipato provides educational estimates only. Results should not replace official tax advice, payroll figures, financial advice, bank statements, or official KCBC/CBE assessment records. External rates and charges may change.</p>
+        <p>Contact us before making important financial decisions if you need help understanding a result.</p>
+      </div>
+    </section>
+
+    <!-- ========== SPONSORED SLOT ========== -->
+    <section class="section sponsored-slot" aria-label="Sponsored information">
+      <div class="container"><p><strong>Sponsored</strong> · Advertising or partner content can appear here.</p></div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p><strong>Kipato</strong> &copy; 2026</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#about">About</a>
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#terms">Terms</a>
+        </nav>
+      </div>
+      <p class="disclaimer">
+        Kipato provides estimates for information only. It is not tax or legal
+        advice. Confirm figures with your employer or the relevant authority.
+      </p>
+    </div>
+
+    <div class="cookie-banner" id="cookie-banner" hidden>
+      <p><strong>Privacy choices</strong><br>Optional analytics can be enabled, but Kipato calculators work without tracking.</p>
+      <div class="cookie-actions">
+        <button type="button" id="analytics-enable">Allow analytics</button>
+        <button type="button" id="analytics-disable">Essential only</button>
+      </div>
+    </div>
+
+    <button type="button" class="install-app-button" id="install-app" hidden>Install Kipato app</button>
+  </footer>
+
+  <div class="page-loader" id="page-loader" role="status" aria-label="Loading Kipato">
+    <div class="loader-content">
+      <div class="loader-name" aria-hidden="true">Kipato</div>
+      <div class="loader-dots" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="calculator.js"></script>
+</body>
+</html>

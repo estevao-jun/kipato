@@ -1,0 +1,10 @@
+{
+  "name": "Kipato Kenya Calculators",
+  "short_name": "Kipato",
+  "description": "Kenyan payroll, loan, HELB, M-Pesa and education calculators.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0C211A",
+  "theme_color": "#10261F",
+  "icons": [{"src":"favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
